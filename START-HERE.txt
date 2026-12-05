@@ -1,0 +1,33 @@
+MULAI DI VS CODE
+================
+
+1. Extract ZIP ini, lalu buka folder siomay-business-website di VS Code.
+2. Pastikan Node.js 20.19+ atau 22.12+ sudah terpasang.
+3. Buka Terminal > New Terminal, jalankan:
+      npm install
+      npm run dev
+4. Buka URL localhost yang muncul pada terminal.
+   Untuk pratinjau awal, website bisa dibuka meskipun backend belum terhubung.
+
+AGAR DATA SPREADSHEET DAN FORM ULASAN AKTIF
+==========================================
+1. Buat Google Spreadsheet baru.
+2. Buka apps-script/Code.gs, salin semua isinya ke Google Apps Script.
+3. Ganti PASTE_SPREADSHEET_ID_HERE dengan ID Spreadsheet Anda.
+4. Jalankan setupProject() satu kali dan izinkan akses.
+5. Deploy sebagai Web App: Execute as Me, akses Anyone.
+6. Salin URL Web App yang berakhiran /exec.
+7. Salin .env.example menjadi .env.local, lalu isi:
+      VITE_APPS_SCRIPT_URL=https://script.google.com/macros/s/ID_DEPLOYMENT/exec
+8. Restart server Vite. Ikuti README.md untuk pengisian data bisnis, produk,
+   link Google Maps, moderasi review, dan deployment website.
+
+CATATAN
+=======
+- Project ini bukan e-commerce. Tidak ada fitur pesan, keranjang, checkout,
+  atau pembayaran.
+- Tidak ada data produk/review pelanggan fiktif.
+- Review baru berstatus pending sampai pemilik menyetujui di Spreadsheet.
+- Review website tidak otomatis menjadi review Google Maps.
+- Koneksi Google Spreadsheet belum dapat diuji sebelum Anda mengisi ID dan
+  melakukan deployment dengan akun Google milik Anda.
