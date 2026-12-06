@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { AlertCircle, LoaderCircle, RefreshCw } from 'lucide-react';
 import { APP_CONFIG, hasApiConfiguration } from './config/config';
 import { getWebsiteData } from './services/api';
+import AdminPage from './pages/AdminPage';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import About from './components/About';
@@ -11,6 +12,12 @@ import LocationSection from './components/LocationSection';
 import Footer from './components/Footer';
 
 export default function App() {
+  const path = window.location.pathname.replace(/\/+$/, '') || '/';
+  if (path === '/admin') return <AdminPage />;
+  return <PublicWebsite />;
+}
+
+function PublicWebsite() {
   const [business, setBusiness] = useState(null);
   const [products, setProducts] = useState([]);
   const [reviews, setReviews] = useState([]);
